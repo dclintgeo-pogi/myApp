@@ -1,0 +1,28 @@
+<ion-header translucent="true">
+  <ion-toolbar>
+    <ion-title>Products</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Products</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="product-container">
+    <div class="product-card" *ngFor="let product of products">
+      <img [src]="product.image" alt="Product Image" />
+
+      <div class="product-info">
+        <h2>{{ product.name }}</h2>
+        <p class="price">${{ product.price }}</p>
+      </div>
+
+     <ion-button expand="block" fill="solid" color="primary" (click)="viewDetails(product)">
+  View Details
+</ion-button>
+    </div>
+  </div>
+</ion-content>
